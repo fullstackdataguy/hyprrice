@@ -1,0 +1,65 @@
+/* ============================================================================
+ * Rice3: Arctic — GTK3 Color Overrides
+ * Frosted nordic with ice blue/lavender accents
+ * ========================================================================= */
+
+@define-color theme_bg_color #161822;
+@define-color theme_fg_color #cdd6f4;
+@define-color theme_base_color #1e2030;
+@define-color theme_text_color #cdd6f4;
+@define-color theme_selected_bg_color #89b4fa;
+@define-color theme_selected_fg_color #161822;
+@define-color theme_tooltip_bg_color #282a3e;
+@define-color theme_tooltip_fg_color #cdd6f4;
+@define-color accent_color #89b4fa;
+@define-color destructive_color #f38ba8;
+@define-color success_color #a6e3a1;
+@define-color warning_color #f9e2af;
+@define-color error_color #f38ba8;
+
+window {
+    background-color: #161822;
+    color: #cdd6f4;
+}
+
+headerbar {
+    background-color: #1e2030;
+    color: #cdd6f4;
+    border-bottom: 1px solid #313450;
+}
+
+button:hover {
+    background-color: #282a3e;
+}
+
+button:checked, button:active {
+    background-color: #89b4fa;
+    color: #161822;
+}
+
+scrollbar slider {
+    background-color: #313450;
+    border-radius: 7px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: #89b4fa;
+}
+
+tooltip {
+    background-color: #282a3e;
+    color: #cdd6f4;
+    border: 1px solid #cba6f7;
+    border-radius: 10px;
+}
+
+*:selected {
+    background-color: #89b4fa;
+    color: #161822;
+}
+
+*:link, *:visited {
+    color: #89dceb;
+}

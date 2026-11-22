@@ -1,0 +1,65 @@
+/* ============================================================================
+ * Rice2: Forest — GTK3 Color Overrides
+ * Warm organic nature with green/amber accents
+ * ========================================================================= */
+
+@define-color theme_bg_color #1a1e18;
+@define-color theme_fg_color #d8d4c8;
+@define-color theme_base_color #232820;
+@define-color theme_text_color #d8d4c8;
+@define-color theme_selected_bg_color #8fbc5a;
+@define-color theme_selected_fg_color #1a1e18;
+@define-color theme_tooltip_bg_color #2d3328;
+@define-color theme_tooltip_fg_color #d8d4c8;
+@define-color accent_color #8fbc5a;
+@define-color destructive_color #c76b4a;
+@define-color success_color #8fbc5a;
+@define-color warning_color #d4a053;
+@define-color error_color #c76b4a;
+
+window {
+    background-color: #1a1e18;
+    color: #d8d4c8;
+}
+
+headerbar {
+    background-color: #232820;
+    color: #d8d4c8;
+    border-bottom: 1px solid #3a4035;
+}
+
+button:hover {
+    background-color: #2d3328;
+}
+
+button:checked, button:active {
+    background-color: #8fbc5a;
+    color: #1a1e18;
+}
+
+scrollbar slider {
+    background-color: #3a4035;
+    border-radius: 6px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: #8fbc5a;
+}
+
+tooltip {
+    background-color: #2d3328;
+    color: #d8d4c8;
+    border: 1px solid #d4a053;
+    border-radius: 8px;
+}
+
+*:selected {
+    background-color: #8fbc5a;
+    color: #1a1e18;
+}
+
+*:link, *:visited {
+    color: #6aab9a;
+}

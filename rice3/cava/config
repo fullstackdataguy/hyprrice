@@ -1,0 +1,53 @@
+# ============================================================================
+# Rice3: Arctic — CAVA Audio Visualizer
+# Gradient: ice blue → lavender → pink → aurora green
+# ============================================================================
+
+[general]
+bars = 0
+bar_width = 2
+bar_spacing = 1
+bar_border = 0
+framerate = 60
+sensitivity = 100
+autosens = 1
+overshoot = 20
+lower_cutoff_freq = 50
+higher_cutoff_freq = 10000
+
+[input]
+method = pipewire
+source = auto
+
+[output]
+method = ncurses
+channels = stereo
+mono_option = average
+
+[color]
+background = default
+foreground = default
+gradient = 1
+gradient_count = 8
+gradient_color_1 = '#89b4fa'
+gradient_color_2 = '#89dceb'
+gradient_color_3 = '#94e2d5'
+gradient_color_4 = '#a6e3a1'
+gradient_color_5 = '#f9e2af'
+gradient_color_6 = '#fab387'
+gradient_color_7 = '#f5c2e7'
+gradient_color_8 = '#cba6f7'
+
+[smoothing]
+integral = 77
+monstercat = 0
+waves = 0
+gravity = 100
+ignore = 0
+
+[eq]
+1 = 1
+2 = 1
+3 = 1
+4 = 1
+5 = 1

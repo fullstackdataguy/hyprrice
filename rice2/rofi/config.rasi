@@ -1,0 +1,99 @@
+/* ============================================================================
+ * Rice2: Forest — Rofi Launcher Configuration
+ * Warm earthy greens and amber
+ * ========================================================================= */
+
+configuration {
+    modi:                "drun,run";
+    show-icons:          true;
+    display-drun:        " Apps";
+    display-run:         " Run";
+    drun-display-format: "{name}";
+    font:                "JetBrainsMono Nerd Font 12";
+}
+
+@theme "/dev/null"
+
+* {
+    bg:        #1a1e18ee;
+    bg-alt:    #232820ff;
+    fg:        #d8d4c8ff;
+    fg-dim:    #7a7768ff;
+    accent:    #8fbc5aff;
+    border-c:  #d4a053ff;
+    urgent:    #c76b4aff;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            620px;
+    padding:          0;
+    border:           2px solid;
+    border-color:     @border-c;
+    border-radius:    12px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding:  0;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding:          14px 18px;
+    spacing:          10px;
+    background-color: @bg-alt;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    font:       "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg-dim;
+    text-color:        @fg;
+}
+
+listview {
+    columns:          1;
+    lines:            8;
+    padding:          8px 0;
+    scrollbar:        false;
+    fixed-height:     true;
+    dynamic:          true;
+}
+
+element {
+    padding:       10px 18px;
+    spacing:       12px;
+    border-radius: 0;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color:       #1a1e18;
+    border-radius:    6px;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
