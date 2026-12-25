@@ -83,7 +83,7 @@ The switcher symlinks all configs, reloads Hyprland, restarts the shell and noti
 | `SUPER + F` | Toggle fullscreen |
 | `SUPER + V` | Toggle floating |
 | `SUPER + P` | Toggle pseudo-tiling |
-| `SUPER + J` | Toggle split direction |
+| `SUPER + T` | Toggle split direction |
 | `SUPER + H/J/K/L` | Move focus (left/down/up/right) |
 | `SUPER + SHIFT + H/J/K/L` | Move window (left/down/up/right) |
 | `SUPER + 1-9` | Switch to workspace 1-9 |
@@ -123,6 +123,10 @@ rice/
 ├── rice2/ (forest)               # Same structure
 └── rice3/ (arctic)               # Same structure
 ```
+
+## 🧰 Dev environment
+
+Zsh, Starship, Neovim, tmux, Git and Podman are shared by all three rices (`shared/dev/`). `switch.sh` backs up existing files to `~/.config-backups/` before linking.
 
 ## 📝 License
 

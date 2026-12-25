@@ -1,0 +1,29 @@
+# Path to your Oh My Zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+# Use starship prompt
+ZSH_THEME=""
+export PATH="$HOME/.local/bin:$PATH"
+eval "$(starship init zsh)"
+
+# Which plugins would you like to load?
+plugins=(git)
+
+source $ZSH/oh-my-zsh.sh
+
+# Preferred editor
+export EDITOR='nvim'
+export VISUAL='nvim'
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+
+# added tools
+command -v fzf >/dev/null && source <(fzf --zsh)
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+alias lg=lazygit
+[[ -f ~/.local/share/fzf-tab/fzf-tab.plugin.zsh ]] && source ~/.local/share/fzf-tab/fzf-tab.plugin.zsh
+for p in zsh-autosuggestions zsh-syntax-highlighting; do
+  [[ -f /usr/share/zsh/plugins/$p/$p.zsh ]] && source /usr/share/zsh/plugins/$p/$p.zsh
+done
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

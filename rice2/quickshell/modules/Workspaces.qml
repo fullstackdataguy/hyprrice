@@ -72,7 +72,7 @@ Row {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
-                    switchProcess.command = ["hyprctl", "dispatch", "workspace", String(index + 1)]
+                    switchProcess.command = ["hyprctl", "dispatch", "hl.dsp.focus({ workspace = " + (index + 1) + " })"]
                     switchProcess.start()
                 }
             }

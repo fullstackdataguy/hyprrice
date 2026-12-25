@@ -49,14 +49,22 @@ echo -e "${BOLD}⚡ Switching to: ${MAGENTA}$RICE_NAME${RESET}"
 echo ""
 
 # ── Helper: safe symlink ──────────────────────────────────────────────────
-link_config() {
-    local src="$1"
-    local dest="$2"
-    if [[ -e "$dest" || -L "$dest" ]]; then
-        rm -rf "$dest"
+BACKUP_DIR="$HOME/.config-backups/$(date +%Y%m%d-%H%M%S)"
+backup() {   # move anything that is not already our symlink out of the way
+    local dest="$1"
+    if [[ -L "$dest" && "$(readlink "$dest")" == "$REPO_DIR"/* ]]; then
+        rm "$dest"
+    elif [[ -e "$dest" || -L "$dest" ]]; then
+        local saved="$BACKUP_DIR/${dest#"$HOME"/}"
+        mkdir -p "$(dirname "$saved")"
+        mv "$dest" "$saved"
+        warn "Backed up $dest to $saved"
     fi
-    mkdir -p "$(dirname "$dest")"
-    ln -sf "$src" "$dest"
+}
+link_config() {
+    backup "$2"
+    mkdir -p "$(dirname "$2")"
+    ln -s "$1" "$2"
 }
 
 # ── Kill running processes ────────────────────────────────────────────────
@@ -68,7 +76,8 @@ sleep 0.3
 # ── Symlink Hyprland config ──────────────────────────────────────────────
 info "Linking Hyprland configuration..."
 mkdir -p ~/.config/hypr
-cp -f "$SHARED_DIR/hypr/hyprland.lua" ~/.config/hypr/hyprland.lua
+link_config "$SHARED_DIR/hypr/hyprland.lua" ~/.config/hypr/hyprland.lua
+link_config "$SHARED_DIR/hypr/modules" ~/.config/hypr/shared
 link_config "$RICE_DIR/hypr/modules" ~/.config/hypr/modules
 echo "$RICE_NAME" > ~/.config/hypr/.current_rice
 ok "Hyprland config linked."
@@ -110,6 +119,17 @@ ok "Fastfetch config linked."
 info "Linking shared scripts..."
 link_config "$SHARED_DIR/scripts" ~/.config/hypr/scripts
 ok "Shared scripts linked."
+
+# ── Shared dev environment (same for every rice) ─────────────────────────
+link_config "$SHARED_DIR/dev/zshrc" ~/.zshrc
+link_config "$SHARED_DIR/dev/zshenv" ~/.zshenv
+link_config "$SHARED_DIR/dev/starship.toml" ~/.config/starship.toml
+link_config "$SHARED_DIR/dev/ghostty/config" ~/.config/ghostty/config
+link_config "$SHARED_DIR/dev/tmux.conf" ~/.tmux.conf
+link_config "$SHARED_DIR/dev/nvim" ~/.config/nvim
+git config --global --get-all include.path | grep -qxF "$SHARED_DIR/dev/gitconfig" \
+    || git config --global --add include.path "$SHARED_DIR/dev/gitconfig"
+ok "Dev environment linked."
 
 # ── Symlink GTK3 theme ───────────────────────────────────────────────────
 info "Linking GTK3 theme..."

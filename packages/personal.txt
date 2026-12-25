@@ -1,0 +1,51 @@
+# One package per line. Delete or comment out what you don't want.
+# browsers, mail, chat
+brave-bin
+firefox
+thunderbird
+discord
+zoom
+localsend
+kdeconnect
+syncthing
+qbittorrent
+# notes, documents, media
+obsidian
+okular
+xournalpp
+gwenview
+obs-studio
+vlc
+vlc-plugins-all
+mpv
+mpd
+ncmpcpp
+# files and system tools
+dolphin
+dolphin-plugins
+ark
+7zip
+unrar
+yazi
+btop
+htop
+# development
+postman-bin
+jupyter-notebook
+uv
+nodejs
+npm
+terraform
+nmap
+# LaTeX
+texlive-latex
+texlive-latexextra
+texlive-mathscience
+texlive-pictures
+texlive-pstricks
+texlive-fontsextra
+texlive-binextra
+texmaker
+# fonts for CJK text
+noto-fonts
+noto-fonts-cjk

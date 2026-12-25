@@ -20,11 +20,11 @@ print("[HyprRice] Active rice: " .. current_rice)
 
 -- ── Safe modular imports ──────────────────────────────────────────────────
 local modules = {
-    "modules.config",
-    "modules.keybinds",
-    "modules.windowrules",
-    "modules.autostart",
-    "modules.animations",
+    "shared.config",
+    "shared.keybinds",
+    "shared.windowrules",
+    "shared.autostart",
+    "modules.theme",
 }
 
 for _, mod in ipairs(modules) do

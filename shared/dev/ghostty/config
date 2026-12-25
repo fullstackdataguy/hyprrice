@@ -1,0 +1,15 @@
+# Theme
+theme = tokyonight_night
+
+# Font
+font-family = JetBrains Mono
+font-size = 12
+
+# Shell integration (enables shell features)
+shell-integration = detect
+
+# Performance
+# renderer = gpu
+
+# Mouse
+mouse-hide-while-typing = true

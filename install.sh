@@ -82,6 +82,10 @@ PACMAN_PKGS=(
     brightnessctl
     playerctl
     bc
+
+    # Dev environment
+    zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions starship
+    fzf zoxide bat ripgrep fd neovim git github-cli lazygit podman tmux base-devel ghostty opencode
 )
 
 info "Installing pacman packages..."
@@ -117,6 +121,15 @@ $AUR_HELPER -S --needed --noconfirm quickshell-git bibata-cursor-theme 2>/dev/nu
 }
 ok "AUR packages installed."
 
+# ── Personal apps (repo or AUR) ───────────────────────────────────────────
+read -rp "Install personal apps from packages/personal.txt? [y/N] " yn || yn=""
+if [[ "$yn" == [yY]* ]]; then
+    mapfile -t APPS < <(grep -vE '^[[:space:]]*(#|$)' "$(cd "$(dirname "$0")" && pwd)/packages/personal.txt")
+    for app in "${APPS[@]}"; do
+        "$AUR_HELPER" -S --needed --noconfirm "$app" || warn "Skipped: $app"
+    done
+fi
+
 # ── Create XDG directories ────────────────────────────────────────────────
 info "Creating XDG directories..."
 mkdir -p ~/.config/{hypr,kitty,cava,dunst,rofi,fastfetch,quickshell,gtk-3.0,gtk-4.0,qt6ct}
@@ -129,6 +142,23 @@ info "Making scripts executable..."
 chmod +x "$SCRIPT_DIR/switch.sh"
 chmod +x "$SCRIPT_DIR/shared/scripts/"*.sh 2>/dev/null || true
 ok "Scripts are executable."
+
+if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
+    git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+fi
+
+if [[ ! -d "$HOME/.local/share/fzf-tab" ]]; then
+    git clone --depth=1 https://github.com/Aloxaf/fzf-tab "$HOME/.local/share/fzf-tab"
+fi
+
+# ── Git identity (kept out of the repo) ───────────────────────────────────
+for key in user.name user.email; do
+    if ! git config --global "$key" >/dev/null; then
+        read -rp "Git $key (blank to skip): " val || val=""
+        [[ -z "$val" ]] || git config --global "$key" "$val"
+    fi
+done
+echo "Optional: 'chsh -s /usr/bin/zsh' for Zsh, 'gh auth login' for GitHub."
 
 # ── Done ──────────────────────────────────────────────────────────────────
 echo ""
